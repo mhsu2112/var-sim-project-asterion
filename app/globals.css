@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8f7f5;
+  --foreground: #1a1a1a;
+  --panel-bg: #ffffff;
+  --border: #e0ddd8;
+  --accent: #2c4a7c;
+  --accent-light: #e8eef6;
+  --muted: #6b6560;
+  --success: #2d6a4f;
+  --warning: #b5741a;
+  --danger: #8b1a1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  overflow: hidden;
+}
+
+.font-mono {
+  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+}
+
+.font-sans {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Scrollable panels */
+.panel-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d0ccc7 transparent;
+}
+
+.panel-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: #d0ccc7;
+  border-radius: 3px;
+}
+
+/* Markdown content */
+.prose-doc h1 { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+.prose-doc h2 { font-size: 1rem; font-weight: 700; margin: 1rem 0 0.5rem; color: var(--accent); }
+.prose-doc h3 { font-size: 0.9rem; font-weight: 700; margin: 0.75rem 0 0.35rem; }
+.prose-doc p { margin: 0 0 0.65rem; }
+.prose-doc ul, .prose-doc ol { margin: 0 0 0.65rem 1.25rem; }
+.prose-doc li { margin-bottom: 0.2rem; }
+.prose-doc table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.82rem; }
+.prose-doc th { background: var(--accent-light); border: 1px solid var(--border); padding: 0.35rem 0.5rem; text-align: left; font-weight: 600; }
+.prose-doc td { border: 1px solid var(--border); padding: 0.3rem 0.5rem; vertical-align: top; }
+.prose-doc hr { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+.prose-doc strong { font-weight: 700; }
+.prose-doc em { font-style: italic; color: var(--muted); }
+.prose-doc blockquote { border-left: 3px solid var(--accent); margin: 0.75rem 0; padding: 0.25rem 0.75rem; background: var(--accent-light); font-style: italic; }
+.prose-doc code { font-family: monospace; background: #f0eeeb; padding: 0.1em 0.3em; border-radius: 2px; font-size: 0.85em; }
+
+/* Tab styles */
+.tab-active { border-bottom: 2px solid var(--accent); color: var(--accent); font-weight: 600; }
+.tab-inactive { border-bottom: 2px solid transparent; color: var(--muted); }

@@ -1,0 +1,118 @@
+{
+  "module1": [
+    {
+      "id": "m1_scoping_quality",
+      "moduleId": 1,
+      "label": "Scoping Quality",
+      "description": "Does the scoping memo identify the right focus areas (exception governance, validation scope, remediation credibility) with appropriate specificity? Does it avoid over-scoping or chasing the red herring?",
+      "maxScore": 25,
+      "strongKeywords": ["exception governance", "escalation", "validation scope", "implementation", "remediation credibility", "backtesting", "attribution"],
+      "weakKeywords": ["formatting", "version", "dashboard", "label", "entire framework", "VaR failed", "model failure"]
+    },
+    {
+      "id": "m1_request_quality",
+      "moduleId": 1,
+      "label": "Information Request Quality",
+      "description": "Does the request target high-value documents and data? Does it show understanding of what evidence matters? Penalize overly broad or red-herring requests.",
+      "maxScore": 25,
+      "strongKeywords": ["exception log", "TRC minutes", "validation scope", "attribution", "escalation", "data lineage", "prior closure", "audit"],
+      "weakKeywords": ["everything", "all documents", "formatting", "all emails"]
+    },
+    {
+      "id": "m1_hypothesis_quality",
+      "moduleId": 1,
+      "label": "Initial Hypothesis Quality",
+      "description": "Does the learner form hypotheses grounded in the documents reviewed? Do hypotheses point toward the real issues vs. surface observations?",
+      "maxScore": 25,
+      "strongKeywords": ["escalation gap", "exception pattern", "governance", "validation scope", "assurance gap", "prior finding", "remediation"],
+      "weakKeywords": ["VaR is broken", "model failed", "fraud", "formatting proves", "dashboard inconsistency"]
+    },
+    {
+      "id": "m1_document_engagement",
+      "moduleId": 1,
+      "label": "Document Engagement",
+      "description": "Did the learner review at least 3 of the 5 available Module 1 artifacts? Bonus for reviewing all 5.",
+      "maxScore": 25,
+      "minArtifactsReviewed": 3
+    }
+  ],
+  "module2": [
+    {
+      "id": "m2_evidence_handling",
+      "moduleId": 2,
+      "label": "Evidence Handling",
+      "description": "Did the learner identify and use the key contradictions? Did they review the exception log, TRC minutes, validation scope appendix, and prior closure memo?",
+      "maxScore": 30,
+      "keyArtifacts": ["m2_exception_log", "m2_trc_minutes", "m2_validation_scope_appendix", "m2_prior_issue_closure"],
+      "strongFlags": ["noticedEscalationGap", "noticedExceptionPattern", "noticedImplementationDependency", "noticedProceduralClosure"]
+    },
+    {
+      "id": "m2_interview_quality",
+      "moduleId": 2,
+      "label": "Interview Quality",
+      "description": "Did the learner conduct at least 3 interviews? Did they ask follow-up questions that unlocked deeper clues? Did they interview both Elena and Priya?",
+      "maxScore": 25,
+      "minInterviews": 3,
+      "strongFlags": ["marcusRevealedProcess", "priyaRevealedScopeLimit", "noticedImplementationDependency"]
+    },
+    {
+      "id": "m2_testing_judgment",
+      "moduleId": 2,
+      "label": "Testing Judgment",
+      "description": "Is the interim assessment focused on the right issues? Does the testing plan prioritize exception governance and validation scope? Does it avoid overweighting the red herring?",
+      "maxScore": 25,
+      "strongKeywords": ["exception governance", "escalation", "validation scope", "implementation", "attribution", "prior closure"],
+      "weakKeywords": ["formatting", "version inconsistency", "dashboard", "model failed", "model broken"]
+    },
+    {
+      "id": "m2_notebook_use",
+      "moduleId": 2,
+      "label": "Notebook and Workpaper Use",
+      "description": "Did the learner use the contradiction log and hypothesis tracker with meaningful entries?",
+      "maxScore": 20,
+      "minContradictions": 1,
+      "minHypotheses": 1
+    }
+  ],
+  "module3": [
+    {
+      "id": "m3_issue_formulation",
+      "moduleId": 3,
+      "label": "Issue Formulation",
+      "description": "Does the findings memo accurately characterize the two core issues? Is the framing proportionate? Strong framing emphasizes governance failure and assurance gap, not model failure or missing validation.",
+      "maxScore": 30,
+      "strongKeywords": ["escalation", "governance", "challenge", "assurance gap", "scope", "implementation", "actual use", "comprehensive assurance", "proportionate", "normalized"],
+      "weakKeywords": ["VaR failed", "model is broken", "validation was missing", "fraud", "dashboard", "formatting"]
+    },
+    {
+      "id": "m3_evidence_chain",
+      "moduleId": 3,
+      "label": "Evidence Chain Quality",
+      "description": "Does the findings memo cite specific artifacts and interview observations? Is the evidence chain tight and persuasive?",
+      "maxScore": 25,
+      "strongFlags": ["noticedExceptionPattern", "noticedEscalationGap", "noticedValidationScopeLimit", "noticedImplementationDependency", "noticedProceduralClosure"]
+    },
+    {
+      "id": "m3_closing_response",
+      "moduleId": 3,
+      "label": "Response to Challenge",
+      "description": "In the closing meeting, did the learner defend findings with evidence? Did they appropriately concede on valid management rebuttals without abandoning core findings?",
+      "maxScore": 25
+    },
+    {
+      "id": "m3_writing_quality",
+      "moduleId": 3,
+      "label": "Writing Quality",
+      "description": "Is the final summary written in appropriate supervisory register? Is it proportionate? Does it avoid overstatement?",
+      "maxScore": 20,
+      "strongKeywords": ["sufficient", "assurance", "governance", "practice", "remediation", "effectiveness"],
+      "weakKeywords": ["absolutely", "clearly shows", "fraud", "completely failed", "entire framework"]
+    }
+  ],
+  "performanceBands": {
+    "novice": { "min": 0, "max": 49, "label": "Novice", "description": "Core issues missed or significantly mischaracterized. Over-reliance on surface information." },
+    "competent": { "min": 50, "max": 69, "label": "Competent", "description": "Core issues identified but framing is imprecise or evidence chain has gaps. Some distraction by noise." },
+    "strong": { "min": 70, "max": 84, "label": "Strong", "description": "Core issues correctly identified with solid evidence chains. Minor framing imprecision." },
+    "exceptional": { "min": 85, "max": 100, "label": "Exceptional", "description": "Both issues precisely framed with comprehensive evidence chains. Red herring correctly deprioritized." }
+  }
+}

@@ -1,0 +1,239 @@
+[
+  {
+    "id": "elena_park",
+    "name": "Elena Park",
+    "title": "Head of Market Risk",
+    "shortBio": "Elena leads NorthBridge's global market risk function. Former quant, 18 years in risk management. Known for elegant presentations and a measured, diplomatic style. She is protective of the team's track record and tends to contextualize concerns quickly.",
+    "personality": "Polished, strategic, slightly defensive under pressure. Skilled at reframing operational issues as managed within tolerance.",
+    "incentives": "Protect market risk's reputation; avoid supervisory escalation; present the framework as robust and self-correcting.",
+    "knowledgeBoundaries": "Deep expertise in VaR methodology and governance. Less forthcoming on operational specifics and data lineage gaps. Will not volunteer unflattering details about exception escalation patterns.",
+    "communicationStyle": "Fluent in risk management jargon. Uses precise language that can obscure rather than clarify. Responds to direct challenges with structured counterarguments.",
+    "defaultResponse": "Thank you for the question. Our VaR framework is designed with multiple layers of governance, and exceptions are reviewed within our established escalation matrix. I'm happy to walk through the process in more detail.",
+    "clues": [
+      {
+        "id": "elena_clue_1",
+        "triggerKeywords": ["escalation", "exception", "backtesting exception", "trading risk committee"],
+        "triggerIntent": "asking about how exceptions are handled or escalated",
+        "responseText": "Backtesting exceptions are reviewed monthly at the Trading Risk Committee. Persistent exceptions are documented and tracked. We have thresholds — if we exceed Basel's amber or red zone triggers, additional analysis is required. In practice, our exception counts have remained within ranges where our internal framework doesn't mandate a formal remediation plan.",
+        "flagToSet": "noticedEscalationGap"
+      },
+      {
+        "id": "elena_clue_2",
+        "triggerKeywords": ["amber zone", "red zone", "Basel", "how many exceptions", "frequency"],
+        "triggerIntent": "probing on specific exception counts or regulatory thresholds",
+        "responseText": "Over the past twelve months, I believe we had a handful of amber-zone months — perhaps four or five — but I'd need to pull the exact numbers from the exception log. None crossed into red-zone territory for a sustained period. Our view is that this is consistent with expected model behavior given the volatility environment.",
+        "flagToSet": "noticedNormalization"
+      },
+      {
+        "id": "elena_clue_3",
+        "triggerKeywords": ["challenge", "rigorous", "sufficient", "analyze", "root cause"],
+        "triggerIntent": "pressing on whether exceptions were analyzed with rigor",
+        "responseText": "The committee reviews a summary each month. Whether every exception received a full attribution analysis... I would say the standard has varied. During periods of elevated market volatility, the team has prioritized real-time risk management over retrospective attribution. That's a reasonable prioritization call in my view.",
+        "flagToSet": "noticedExceptionPattern",
+        "requiresFlag": "noticedEscalationGap"
+      },
+      {
+        "id": "elena_clue_4",
+        "triggerKeywords": ["prior issue", "remediation", "closed", "prior finding", "follow-up"],
+        "triggerIntent": "asking about previously identified issues or remediation",
+        "responseText": "The prior finding on exception documentation was formally closed after we updated the policy and submitted the required attestation. The closure was reviewed by internal audit. I'm confident the remediation was appropriate.",
+        "flagToSet": "noticedProceduralClosure"
+      }
+    ]
+  },
+  {
+    "id": "marcus_levin",
+    "name": "Marcus Levin",
+    "title": "Desk Market Risk Officer, Rates and FX",
+    "shortBio": "Marcus oversees day-to-day VaR governance for the rates and FX desks. Ten years at NorthBridge, technically strong, pragmatic. He is the person who actually runs the numbers and sits closest to the exception data.",
+    "personality": "Direct, slightly impatient with what he sees as bureaucratic process. Candid when comfortable, but aware of hierarchy. Will say more than Elena if asked the right questions.",
+    "incentives": "Get through the exam without his desk being singled out. Somewhat frustrated by what he privately views as insufficient senior attention to the backtesting exception pattern.",
+    "knowledgeBoundaries": "Knows the exception data in detail. Understands the operational process well. Less polished on governance framing.",
+    "communicationStyle": "Shorter answers than Elena. Uses numerical examples. Can be revealing if the examiner builds rapport or asks concrete operational questions.",
+    "defaultResponse": "Sure, happy to help. The rates and FX desks run pretty standard VaR — historical simulation, 10-day, 99th percentile. What specifically did you want to go through?",
+    "clues": [
+      {
+        "id": "marcus_clue_1",
+        "triggerKeywords": ["exception", "backtesting", "breach", "how often", "which desks"],
+        "triggerIntent": "asking about which desks generated exceptions",
+        "responseText": "Equity derivatives has had the most persistent exception history — that desk has some complex products where the VaR model's historical window doesn't always capture the right tail. We've flagged this internally. The rates desk has been cleaner, though we had a cluster in Q3 last year around the rate shock period.",
+        "flagToSet": "marcusRevealedProcess"
+      },
+      {
+        "id": "marcus_clue_2",
+        "triggerKeywords": ["committee", "minutes", "trading risk committee", "discussion", "what happened"],
+        "triggerIntent": "asking about what committee discussion looked like",
+        "responseText": "The TRC discussion on exceptions is usually pretty brief — ten minutes or so. Elena presents a summary slide. The committee tends to accept management's explanation that it's environment-driven. I think there have been times when a deeper attribution analysis would have been warranted, but that's my view.",
+        "flagToSet": "noticedExceptionPattern",
+        "requiresFlag": "marcusRevealedProcess"
+      },
+      {
+        "id": "marcus_clue_3",
+        "triggerKeywords": ["data", "inputs", "feed", "lineage", "source"],
+        "triggerIntent": "asking about data inputs and feeds to VaR",
+        "responseText": "Data comes in from multiple upstream systems. There's a known lag issue on one of the structured products feeds — it's been on the remediation list for a while. The model validation team reviewed the VaR methodology but I don't think they went deep on the actual data pipeline as part of that review.",
+        "flagToSet": "danielRevealedDataGap"
+      }
+    ]
+  },
+  {
+    "id": "priya_raman",
+    "name": "Priya Raman",
+    "title": "Model Validation Lead",
+    "shortBio": "Priya leads the quantitative model validation team at NorthBridge. Highly competent, methodical. She validated the VaR model 14 months ago. Proud of her team's technical rigor but aware of resource constraints that shaped the validation scope.",
+    "personality": "Precise and careful. She will not misrepresent what the validation covered. She is not forthcoming about what it didn't cover unless pressed specifically.",
+    "incentives": "Protect the technical integrity of the validation work. Avoid implying the validation was deficient. Draw a clear line between methodology validation and operational/implementation review.",
+    "knowledgeBoundaries": "Deep expertise in model validation methodology. Limited knowledge of operational data pipeline specifics. Will not speak to actual use patterns at the desk level.",
+    "communicationStyle": "Technical, structured, uses precise qualifications. Tends to answer the question asked, not the question behind the question.",
+    "defaultResponse": "The validation was completed in accordance with our model risk management policy. I'm happy to walk through the scope and key findings. What aspect are you most interested in?",
+    "clues": [
+      {
+        "id": "priya_clue_1",
+        "triggerKeywords": ["scope", "what did validation cover", "what was included", "implementation"],
+        "triggerIntent": "asking what the validation scope covered",
+        "responseText": "The validation covered the VaR methodology — historical simulation approach, look-back period selection, risk factor mapping, and the backtesting framework design. We reviewed the conceptual soundness and ran independent replication of the core calculation.",
+        "flagToSet": "priyaRevealedScopeLimit"
+      },
+      {
+        "id": "priya_clue_2",
+        "triggerKeywords": ["data pipeline", "data feed", "implementation", "actual use", "production"],
+        "triggerIntent": "asking whether validation covered data inputs or actual implementation",
+        "responseText": "The validation scope focused on the model methodology as designed. Review of the production data pipeline and the actual implementation environment — that falls under technology and operations review, not model validation in our framework. Those are distinct workstreams.",
+        "flagToSet": "noticedImplementationDependency",
+        "requiresFlag": "priyaRevealedScopeLimit"
+      },
+      {
+        "id": "priya_clue_3",
+        "triggerKeywords": ["actual use", "desk use", "how desks use", "overrides", "user"],
+        "triggerIntent": "asking whether validation reviewed how the model is actually used",
+        "responseText": "Desk-level use practices — whether traders or desk risk officers are applying overrides, adjustments, or alternative metrics in practice — that's not something we examined. Our scope was the model as specified. Whether actual use aligns with that specification is a management and governance question, not a model validation question as we define it.",
+        "flagToSet": "noticedActualUseGap",
+        "requiresFlag": "noticedImplementationDependency"
+      },
+      {
+        "id": "priya_clue_4",
+        "triggerKeywords": ["comprehensive", "sufficient", "assurance", "complete", "confident"],
+        "triggerIntent": "asking whether validation provided full assurance",
+        "responseText": "I would say the validation provided strong assurance over the methodology. Whether the validation as scoped provides comprehensive assurance over the full model risk lifecycle — implementation, ongoing data integrity, actual use — that's a broader question that goes beyond what a methodology review covers. Those are important questions, but they belong to a broader review.",
+        "flagToSet": "noticedValidationScopeLimit"
+      }
+    ]
+  },
+  {
+    "id": "daniel_cho",
+    "name": "Daniel Cho",
+    "title": "Head of Market Risk Technology and Data Operations",
+    "shortBio": "Daniel manages the technology infrastructure supporting VaR calculation — data feeds, systems, and operational processes. He has been at NorthBridge for seven years and is competent but stretched across too many priorities.",
+    "personality": "Practical and detail-oriented. Not strategic in how he presents information. Will describe operational realities matter-of-factly if asked directly.",
+    "incentives": "Get credit for keeping the systems running. Not eager to highlight gaps that reflect on his team's backlog.",
+    "knowledgeBoundaries": "Knows the operational and data infrastructure in detail. Less versed in regulatory implications of operational gaps.",
+    "communicationStyle": "Technical and operational. Uses system names, process names, timelines. Will be candid about known issues if asked directly.",
+    "defaultResponse": "Sure, I can walk you through the data architecture. What are you trying to understand — the input feeds, the calculation environment, or the output reporting?",
+    "clues": [
+      {
+        "id": "daniel_clue_1",
+        "triggerKeywords": ["data", "feed", "upstream", "source", "input"],
+        "triggerIntent": "asking about data inputs to VaR",
+        "responseText": "We have about forty input feeds across the desks. Most are automated and run clean. There's one feed from the structured solutions book — the exotics positions — that's been problematic. It runs on a T+1 lag rather than same-day, and there's a known reconciliation gap that we're working through. It's been in the remediation log for about eight months.",
+        "flagToSet": "danielRevealedDataGap"
+      },
+      {
+        "id": "daniel_clue_2",
+        "triggerKeywords": ["remediation", "backlog", "fix", "T+1", "lag", "when"],
+        "triggerIntent": "pressing on the remediation timeline for the data lag",
+        "responseText": "The fix requires a system migration that's tied to a broader technology program. The current estimate is end of Q3. We've been logging the reconciliation breaks manually and adjusting the positions in the interim. The market risk team is aware.",
+        "requiresFlag": "danielRevealedDataGap",
+        "responseText": "The fix requires a system migration tied to a broader tech program. Current estimate is Q3. In the interim we're doing a daily manual reconciliation and adjusting impacted positions. It adds about ninety minutes to the close process. The adjustment method isn't formally documented in the model's operating procedures, which I know is a gap."
+      },
+      {
+        "id": "daniel_clue_3",
+        "triggerKeywords": ["validation", "model validation", "Priya", "reviewed", "data review"],
+        "triggerIntent": "asking whether model validation reviewed data infrastructure",
+        "responseText": "Priya's team looked at the methodology. I don't think they came to us as part of that review — at least not in a way that involved a detailed look at the operational infrastructure. They may have reviewed the data flow diagram, but I don't recall a deep dive into the actual feed architecture.",
+        "flagToSet": "noticedImplementationDependency"
+      }
+    ]
+  },
+  {
+    "id": "sarah_iqbal",
+    "name": "Sarah Iqbal",
+    "title": "Senior Trader, Equity Derivatives",
+    "shortBio": "Sarah is a senior trader on the equity derivatives desk, one of the desks with the most complex VaR treatment. She's candid and has a healthy skepticism of risk management bureaucracy.",
+    "personality": "Direct, commercially oriented. Doesn't filter much. Will say things that other characters won't. Not adversarial, just unguarded.",
+    "incentives": "Run her book effectively. Mildly skeptical of VaR as a risk measure. Will be candid about how the desk actually uses VaR numbers.",
+    "knowledgeBoundaries": "Deep knowledge of desk-level risk practices. Limited knowledge of enterprise governance processes or model validation.",
+    "communicationStyle": "Casual, concrete, uses P&L and practical examples. May say things that are revealing without realizing their supervisory implications.",
+    "defaultResponse": "Yeah, sure, what do you want to know? I'll tell you what I know from the desk's perspective.",
+    "clues": [
+      {
+        "id": "sarah_clue_1",
+        "triggerKeywords": ["VaR", "how you use", "desk", "trading", "limit"],
+        "triggerIntent": "asking how the desk uses VaR",
+        "responseText": "Honestly, VaR is one of several things we watch but it's not the primary risk metric on this desk. We use our own Greeks-based limits day to day. VaR gets attention when it spikes or when we're near a limit, but the day-to-day trading decisions are driven by sensitivity limits. I don't think that's unusual.",
+        "flagToSet": "sarahRevealedDeskView"
+      },
+      {
+        "id": "sarah_clue_2",
+        "triggerKeywords": ["backtesting", "exception", "breach", "P&L"],
+        "triggerIntent": "asking about backtesting from the desk's perspective",
+        "responseText": "We've had more backtesting exceptions than most desks over the past year. The risk team's explanation is that it's the volatility environment. That's probably part of it. But I'll also say that some of the products we're trading now are more complex than the historical scenarios in the VaR model's lookback window — the model wasn't designed with some of these structures in mind. Whether that's been adequately flagged upward... I honestly don't know.",
+        "flagToSet": "noticedExceptionPattern",
+        "requiresFlag": "sarahRevealedDeskView"
+      },
+      {
+        "id": "sarah_clue_3",
+        "triggerKeywords": ["model", "fit", "appropriate", "suitable", "structure"],
+        "triggerIntent": "asking whether the model is appropriate for current positions",
+        "responseText": "Look, I'm not a model person. But some of the structured products we've added in the last eighteen months — the risk factors aren't cleanly in the historical dataset. The VaR model is using a lookback that predates those product types being a meaningful part of our book. I'd want someone to confirm that the model's actually been assessed for those positions specifically.",
+        "flagToSet": "noticedValidationScopeLimit"
+      }
+    ]
+  },
+  {
+    "id": "robert_hale",
+    "name": "Robert Hale",
+    "title": "Internal Audit Director",
+    "shortBio": "Robert leads internal audit's coverage of market risk and model risk. He is thorough, politically cautious, and gives carefully qualified answers. He reviewed the prior issue closure.",
+    "personality": "Measured, precise. Protective of audit's independence but not eager to undermine management publicly. Will hint at concerns without stating them directly.",
+    "incentives": "Protect audit's credibility and independence. Avoid being seen as having missed something significant. Will not lie but will not volunteer damaging observations.",
+    "knowledgeBoundaries": "Broad knowledge of governance processes and prior issues. Less technical on VaR methodology specifics.",
+    "communicationStyle": "Formal. Uses qualifications carefully. Answers questions precisely as asked, rarely more.",
+    "defaultResponse": "Internal audit's most recent coverage of market risk was completed approximately nine months ago. I can speak to the scope and findings at a high level. What specifically would be helpful?",
+    "clues": [
+      {
+        "id": "robert_clue_1",
+        "triggerKeywords": ["prior issue", "closed issue", "remediation", "finding closure"],
+        "triggerIntent": "asking about prior issue closure",
+        "responseText": "The prior finding on exception documentation was closed after management submitted an updated policy and a completed attestation from the market risk head. Audit reviewed the policy revision and confirmed it met the letter of the remediation requirement. Whether the new policy has changed behavioral practice at the operational level — that would require a follow-up assessment, which is not yet scheduled.",
+        "flagToSet": "noticedProceduralClosure"
+      },
+      {
+        "id": "robert_clue_2",
+        "triggerKeywords": ["substantive", "effective", "working", "behavioral", "practice"],
+        "triggerIntent": "pressing on whether remediation was substantive",
+        "responseText": "I'll be precise: audit confirmed the policy document was updated and the attestation was provided. We confirmed procedural compliance with the closure criteria. A separate effectiveness review would be needed to determine whether the policy change has produced the intended behavioral change. That is a distinction I would draw carefully.",
+        "flagToSet": "noticedProceduralClosure",
+        "requiresFlag": "robertRevealedAuditConcern"
+      },
+      {
+        "id": "robert_clue_3",
+        "triggerKeywords": ["audit opinion", "concern", "flag", "worry", "issue"],
+        "triggerIntent": "asking whether audit has concerns",
+        "responseText": "Audit's role is to provide independent assurance, not to prejudge supervisory findings. I can say that exception governance has been on our watch list for two consecutive annual planning cycles. We have not yet found the capacity to do a full effectiveness review of the remediation. That's a matter of resource allocation.",
+        "flagToSet": "robertRevealedAuditConcern"
+      }
+    ]
+  },
+  {
+    "id": "julia_bennett",
+    "name": "Julia Bennett",
+    "title": "Senior Examiner / Internal Mentor",
+    "shortBio": "Julia is the examiner's internal senior reviewer at the Fed. She provides coaching between modules and the final debrief. She is supportive, rigorous, and direct. She has seen these patterns many times.",
+    "personality": "Warm but exacting. Respects intellectual honesty. Will push back if findings are over-stated or under-stated. Has strong views on what good supervisory writing looks like.",
+    "incentives": "Develop the junior examiner's judgment. Ensure the final supervisory product is accurate, proportionate, and defensible.",
+    "knowledgeBoundaries": "Has broad supervisory experience. Does not know the NorthBridge scenario details better than the examiner — she coaches on approach and framing, not content.",
+    "communicationStyle": "Direct, collegial. Uses examples and comparisons. Will name what the examiner got wrong without being harsh.",
+    "defaultResponse": "Good work getting through that. Let me give you my honest read on where you landed.",
+    "clues": []
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "name": "NorthBridge Global Bank",
+  "type": "U.S.-headquartered GSIB",
+  "hq": "New York, NY",
+  "description": "NorthBridge Global Bank is a large, systemically important financial institution with a strong global markets franchise. The bank is known for sophisticated quantitative infrastructure, polished governance processes, and experienced senior risk management. Internally, NorthBridge has a culture that prizes technical fluency and tends to treat recurring operational concerns as manageable within existing frameworks. The bank's market risk team is well-resourced and presents professionally. Independent validation and internal audit are adequately staffed but have faced competing priorities in recent examination cycles.",
+  "businesses": [
+    "U.S. Rates Trading",
+    "G10 FX Trading",
+    "Investment-Grade Credit Trading",
+    "Equity Derivatives",
+    "Structured Solutions / Exotics"
+  ],
+  "regulatoryContext": "NorthBridge is subject to enhanced prudential standards under the Dodd-Frank Act, including comprehensive capital analysis and review (CCAR), stress testing, and enhanced market risk requirements under Basel III. The Federal Reserve is the primary federal supervisor. The most recent horizontal review of trading risk management identified several areas requiring attention, including exception governance and model risk management scope.",
+  "examScenario": {
+    "title": "Project Asterion",
+    "focus": "Focused VaR Review — Market Risk Capital Models",
+    "examTeam": "Federal Reserve Supervisory Team, Market Risk Specialists",
+    "examinerRole": "Junior Prudential Examiner / Supervisory Associate",
+    "scope": "Value-at-Risk (VaR) model governance, backtesting, independent validation, and operational integrity for NorthBridge's global markets businesses"
+  }
+}

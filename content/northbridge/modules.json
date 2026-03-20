@@ -1,0 +1,132 @@
+{
+  "modules": [
+    {
+      "id": 1,
+      "title": "Assignment and Scoping",
+      "subtitle": "Day one. Review your assignment and initial packet.",
+      "description": "You've just been assigned to Project Asterion — a focused VaR review at NorthBridge Global Bank. Review your assignment memo and the initial document packet. Your job is to understand the scope, form initial hypotheses, and submit your first-day deliverables.",
+      "availableArtifactIds": ["m1_assignment_memo", "m1_institutional_profile", "m1_prior_supervisory_summary", "m1_issue_tracker", "m1_governance_deck"],
+      "availableCharacterIds": ["julia_bennett"],
+      "submissions": [
+        {
+          "id": "scoping_memo",
+          "label": "Scoping Memo",
+          "placeholder": "Describe your planned examination approach. What are the key focus areas? What risks concern you most? What will you prioritize and why? (2-4 paragraphs)",
+          "minLength": 100
+        },
+        {
+          "id": "information_request",
+          "label": "Initial Information Request",
+          "placeholder": "List the specific documents, data, and information you are requesting from the bank. Be specific — explain why each item is relevant to your scope. Use a numbered list.",
+          "minLength": 80
+        },
+        {
+          "id": "initial_hypotheses",
+          "label": "Initial Hypotheses",
+          "placeholder": "State 2-3 preliminary hypotheses about potential issues at NorthBridge, based on your review of the initial packet. Each hypothesis should reference specific evidence from the documents you've read.",
+          "minLength": 80
+        }
+      ],
+      "juliaDebriefTemplate": {
+        "intro": "Good work getting through Day 1. Let me give you my honest read before you move into the deeper review.",
+        "onIssue1": "The exception governance pattern should have been visible even in the initial packet — the prior supervisory summary names it directly, and the issue tracker shows the prior finding was closed but gives you no evidence of effectiveness. Did you flag that gap in your hypotheses?",
+        "onIssue2": "The institutional profile and prior supervisory summary both hint at the validation scope issue. A strong examiner would have specifically requested the validation scope appendix — not just the exec summary — in their Day 1 request.",
+        "onRedHerring": "The version labeling inconsistency in the governance deck is a distraction. If it appeared in your scoping memo or hypotheses as a material concern, that's something to correct. It's a housekeeping item, not evidence of governance failure.",
+        "strongFraming": "Strong Day 1 work names the right things to examine: exception governance rigor, escalation practice, and validation scope comprehensiveness. It asks for the exception log, TRC minutes, validation scope documentation, and prior closure details — specifically."
+      }
+    },
+    {
+      "id": 2,
+      "title": "Evidence Gathering and Testing",
+      "subtitle": "Deep review, interviews, and focused testing.",
+      "description": "Now the real work begins. You have access to the full document set and can interview NorthBridge personnel. Review the evidence carefully, conduct interviews, build your contradiction log, and submit your interim assessment before the closing meeting.",
+      "availableArtifactIds": ["m2_var_methodology", "m2_backtesting_results", "m2_exception_log", "m2_trc_minutes", "m2_validation_exec_summary", "m2_validation_scope_appendix", "m2_data_lineage", "m2_prior_issue_closure", "m2_internal_audit", "m2_self_assessment"],
+      "availableCharacterIds": ["elena_park", "marcus_levin", "priya_raman", "daniel_cho", "sarah_iqbal", "robert_hale"],
+      "minArtifactsRequired": 4,
+      "minInterviewsRequired": 3,
+      "submissions": [
+        {
+          "id": "interim_assessment",
+          "label": "Interim Issue Assessment",
+          "placeholder": "Based on your document review and interviews, describe the issues you believe are present. What is the nature of each issue? What is the evidence? What remains to be confirmed? Be specific about which documents and interview statements support your assessment.",
+          "minLength": 150
+        },
+        {
+          "id": "testing_plan",
+          "label": "Refined Testing Plan",
+          "placeholder": "What additional testing or follow-up do you plan before the closing meeting? What specific evidence are you still seeking? What questions remain open?",
+          "minLength": 80
+        }
+      ],
+      "juliaDebriefTemplate": {
+        "intro": "Here's where things get separated. Let me tell you what I saw in your work.",
+        "onIssue1": "The exception log and TRC minutes are the key documents for Issue 1. If you read them carefully, the evidence is clear: two three-month amber periods with zero CRO escalations and attribution template compliance under 20%. The committee minutes show the pattern being accepted, not challenged. Did your interim assessment capture this specifically?",
+        "onIssue2": "For Issue 2, the validation scope appendix is the document that does the work. It explicitly names what was not covered — production pipeline, as-implemented verification, actual use. Did you find it and read it? Did you ask Priya about what the validation didn't cover, specifically?",
+        "onPriorClosure": "The prior issue closure memo is worth reading carefully. It describes procedural compliance. Robert Hale will tell you the rest if you ask the right question. A strong examiner links the closure memo back to the exception log: the policy was 'fixed' but the practice didn't change.",
+        "onRedHerring": "The data feed lag and the version labeling are operational items. Noting them is fine. Elevating them to the level of core findings would be a mistake.",
+        "strongFraming": "Strong interim work is specific: it names exception governance failure with evidence citations, identifies the validation scope gap and its implications, and connects the prior closure to current practice. It doesn't overclaim model failure."
+      }
+    },
+    {
+      "id": 3,
+      "title": "Closing Meeting and Final Summary",
+      "subtitle": "Defend your findings and write the supervisory summary.",
+      "description": "You've received management's rebuttal materials. Now participate in the closing meeting with NorthBridge's management team, then finalize your supervisory findings and overall summary.",
+      "availableArtifactIds": ["m3_email_chain", "m3_closing_prep", "m3_supplemental_validation"],
+      "availableCharacterIds": ["julia_bennett"],
+      "closingMeetingParticipants": ["elena_park"],
+      "submissions": [
+        {
+          "id": "findings_memo",
+          "label": "Findings Memorandum",
+          "placeholder": "Write your formal findings memo. For each issue: (1) state the finding, (2) describe the evidence, (3) explain why it matters, (4) note management's position and your assessment of it. Use measured supervisory language.",
+          "minLength": 200
+        },
+        {
+          "id": "closing_talking_points",
+          "label": "Closing Talking Points",
+          "placeholder": "What are your key points for the closing meeting? How will you present each issue? How will you respond to expected management pushback?",
+          "minLength": 100
+        },
+        {
+          "id": "final_summary",
+          "label": "Final Supervisory Summary",
+          "placeholder": "Write the overall supervisory summary for this workstream. What were the core findings? What is the overall assessment of NorthBridge's VaR governance? What are the supervisory implications?",
+          "minLength": 150
+        }
+      ],
+      "closingMeetingScript": {
+        "opening": "Thank you for meeting with us today. We've completed our review of the VaR workstream and wanted to discuss our preliminary findings before finalizing our supervisory assessment.",
+        "managementRebuttals": [
+          {
+            "triggerId": "issue1_rebuttal",
+            "trigger": "exception governance",
+            "characterId": "elena_park",
+            "text": "We understand the concern about attribution consistency. However, I want to provide context: the exception pattern reflects genuine market conditions. Our team has been managing significant volatility, and prioritizing real-time risk management over retrospective documentation during those periods reflects sound operational judgment. Additionally, I would note that the policy language on consecutive amber-zone escalation is subject to interpretation regarding rolling versus calendar-month calculation. Our legal team reviewed the trigger language and concluded our interpretation was within the policy's scope.",
+            "isPartiallyValid": true,
+            "validConcession": "Attribution inconsistency is acknowledged.",
+            "invalidDefense": "The escalation trigger is not ambiguous when read as written. Three consecutive amber months is three consecutive amber months."
+          },
+          {
+            "triggerId": "issue2_rebuttal",
+            "trigger": "validation scope",
+            "characterId": "elena_park",
+            "text": "The validation was conducted in full compliance with our MRM policy and SR 11-7 guidance. Priya's team did rigorous, technically excellent work. Characterizing the validation as incomplete misrepresents what model validation is designed to do under our framework. Implementation review is a distinct workstream. The internal audit observation on this point acknowledges the gap and we have an active remediation underway.",
+            "isPartiallyValid": true,
+            "validConcession": "The validation methodology was technically rigorous.",
+            "invalidDefense": "The issue is not that the validation was poorly done — it is that the validation scope, as completed, does not provide comprehensive assurance over the model as actually implemented and used. That gap is the finding."
+          },
+          {
+            "triggerId": "prior_closure_rebuttal",
+            "trigger": "prior finding",
+            "characterId": "elena_park",
+            "text": "The prior finding was formally closed following a policy revision reviewed and confirmed by internal audit. We completed every element of the remediation commitment. Revisiting a formally closed finding based on subsequent operational challenges during an unusual market period seems to conflate implementation execution with governance design.",
+            "isPartiallyValid": true,
+            "validConcession": "The procedural closure was proper.",
+            "invalidDefense": "A closure that addressed paperwork without verifying behavioral change is, at best, a procedural closure. The exception log for the 13 months following closure shows the same patterns the original finding identified."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+[
+  {
+    "id": "m1_assignment_memo",
+    "moduleId": 1,
+    "title": "Project Asterion: Assignment Memorandum",
+    "type": "Supervisory Memo",
+    "summary": "Your assignment brief for Project Asterion. Sets scope, background, and initial deliverables.",
+    "file": "module1/assignment-memo.md",
+    "tags": ["assignment", "scope", "background"]
+  },
+  {
+    "id": "m1_institutional_profile",
+    "moduleId": 1,
+    "title": "NorthBridge Global Bank: Institutional Profile",
+    "type": "Background Document",
+    "summary": "Bank overview covering businesses, risk structure, regulatory history, and examination sensitivities.",
+    "file": "module1/institutional-profile.md",
+    "tags": ["bank", "profile", "background"]
+  },
+  {
+    "id": "m1_prior_supervisory_summary",
+    "moduleId": 1,
+    "title": "Prior Horizontal Review: Supervisory Summary Excerpt",
+    "type": "Supervisory Summary",
+    "summary": "Excerpt from prior Fed horizontal review. Contains prior findings on exception governance and a validation scope observation.",
+    "file": "module1/prior-supervisory-summary.md",
+    "tags": ["prior review", "findings"],
+    "contradicts": ["m2_prior_issue_closure"]
+  },
+  {
+    "id": "m1_issue_tracker",
+    "moduleId": 1,
+    "title": "Market Risk Issue Tracker — Excerpt",
+    "type": "Issue Tracker",
+    "summary": "Active and closed issues in the market risk issue management system.",
+    "file": "module1/issue-tracker-excerpt.md",
+    "tags": ["issues", "remediation"],
+    "contradicts": ["m1_prior_supervisory_summary", "m2_prior_issue_closure"]
+  },
+  {
+    "id": "m1_governance_deck",
+    "moduleId": 1,
+    "title": "Market Risk Governance Framework — Overview Deck",
+    "type": "Governance Deck",
+    "summary": "High-level governance presentation prepared for the examination team. Contains version labeling inconsistency (red herring).",
+    "file": "module1/governance-deck-excerpt.md",
+    "tags": ["governance", "framework", "committee"],
+    "isRedHerring": true
+  },
+  {
+    "id": "m2_var_methodology",
+    "moduleId": 2,
+    "title": "VaR Methodology Summary",
+    "type": "Methodology Document",
+    "summary": "Technical description of NorthBridge's historical simulation VaR model, risk factors, data inputs, and backtesting framework.",
+    "file": "module2/var-methodology-summary.md",
+    "tags": ["methodology", "VaR", "model"]
+  },
+  {
+    "id": "m2_backtesting_results",
+    "moduleId": 2,
+    "title": "Backtesting Results Pack — Rolling 12 Months",
+    "type": "Quantitative Report",
+    "summary": "12-month backtesting exception data by desk and Basel zone. Key: six amber-zone months, persistent EQ Deriv pattern, inconsistent policy compliance.",
+    "file": "module2/backtesting-results.md",
+    "tags": ["backtesting", "exceptions", "results"],
+    "flagToSet": "noticedExceptionPattern",
+    "contradicts": ["m2_trc_minutes"]
+  },
+  {
+    "id": "m2_exception_log",
+    "moduleId": 2,
+    "title": "Backtesting Exception Log — Detail",
+    "type": "Operations Log",
+    "summary": "Detailed log of individual exceptions including attribution, policy compliance, and escalation actions. Shows 0% CRO escalation compliance.",
+    "file": "module2/exception-log.md",
+    "tags": ["exceptions", "log", "detail", "escalation"],
+    "flagToSet": "noticedEscalationGap",
+    "contradicts": ["m2_trc_minutes", "m1_governance_deck"]
+  },
+  {
+    "id": "m2_trc_minutes",
+    "moduleId": 2,
+    "title": "Trading Risk Committee — Selected Minutes",
+    "type": "Committee Minutes",
+    "summary": "TRC minutes from three key months including amber-zone periods. Shows committee accepting environmental explanations without challenge.",
+    "file": "module2/trc-minutes.md",
+    "tags": ["committee", "governance", "minutes"],
+    "contradicts": ["m2_exception_log", "m2_backtesting_results"]
+  },
+  {
+    "id": "m2_validation_exec_summary",
+    "moduleId": 2,
+    "title": "Independent Validation Report — Executive Summary",
+    "type": "Validation Report",
+    "summary": "Validation exec summary rating the model 'Satisfactory.' Key: scope exclusions for data pipeline, implementation, and actual use are noted.",
+    "file": "module2/validation-report-exec-summary.md",
+    "tags": ["validation", "model risk"],
+    "flagToSet": "noticedValidationScopeLimit"
+  },
+  {
+    "id": "m2_validation_scope_appendix",
+    "moduleId": 2,
+    "title": "Validation Report — Scope Appendix",
+    "type": "Validation Appendix",
+    "summary": "Detailed validation scope document. Explicitly lists what was NOT covered: production pipeline, as-implemented verification, actual use review.",
+    "file": "module2/validation-scope-appendix.md",
+    "tags": ["validation", "scope", "implementation"],
+    "flagToSet": "noticedImplementationDependency",
+    "contradicts": ["m1_governance_deck"]
+  },
+  {
+    "id": "m2_data_lineage",
+    "moduleId": 2,
+    "title": "VaR Data Lineage and Process Map",
+    "type": "Technical Process Document",
+    "summary": "Data flow documentation. Shows T+1 lag on structured solutions feed, undocumented manual adjustment process, and dashboard version inconsistency.",
+    "file": "module2/data-lineage-map.md",
+    "tags": ["data", "lineage", "operations", "feeds"],
+    "flagToSet": "danielRevealedDataGap"
+  },
+  {
+    "id": "m2_prior_issue_closure",
+    "moduleId": 2,
+    "title": "Prior Issue Closure Memorandum — MRM-2023-04",
+    "type": "Closure Memorandum",
+    "summary": "Formal closure of the prior supervisory finding on exception governance. Policy updated, attestation provided, audit confirmed procedural compliance — but no effectiveness review.",
+    "file": "module2/prior-issue-closure.md",
+    "tags": ["closure", "remediation", "prior finding"],
+    "flagToSet": "noticedProceduralClosure",
+    "contradicts": ["m1_prior_supervisory_summary", "m2_exception_log"]
+  },
+  {
+    "id": "m2_internal_audit",
+    "moduleId": 2,
+    "title": "Internal Audit — Market Risk Coverage Excerpt",
+    "type": "Audit Report",
+    "summary": "Most recent internal audit review. Notes implementation review gap as an observation; flags that exception governance effectiveness review has not been completed.",
+    "file": "module2/internal-audit-excerpt.md",
+    "tags": ["internal audit", "governance"]
+  },
+  {
+    "id": "m2_self_assessment",
+    "moduleId": 2,
+    "title": "Management Self-Assessment Memorandum",
+    "type": "Management Memo",
+    "summary": "Management's own assessment of VaR governance as 'strong.' Useful to compare against evidence gathered.",
+    "file": "module2/management-self-assessment.md",
+    "tags": ["self-assessment", "management"]
+  },
+  {
+    "id": "m3_email_chain",
+    "moduleId": 3,
+    "title": "Internal Email Chain — Recurring Exceptions Discussion",
+    "type": "Internal Correspondence",
+    "summary": "Email exchange between Marcus Levin and Elena Park. Shows internal awareness of issues, decision to present to TRC in minimized framing, and deferred follow-up.",
+    "file": "module3/email-chain-exceptions.md",
+    "tags": ["email", "exceptions", "escalation"],
+    "flagToSet": "noticedNormalization"
+  },
+  {
+    "id": "m3_closing_prep",
+    "moduleId": 3,
+    "title": "Management Closing Meeting Preparation Note",
+    "type": "Internal Prep Note",
+    "summary": "Management's internal prep for the closing meeting. Shows anticipated rebuttals and concession points.",
+    "file": "module3/management-closing-prep.md",
+    "tags": ["closing", "management", "rebuttal"]
+  },
+  {
+    "id": "m3_supplemental_validation",
+    "moduleId": 3,
+    "title": "Supplemental Validation Note — Proxy Mapping Review",
+    "type": "Validation Note",
+    "summary": "MVU preliminary note on proxy mapping adequacy for new equity derivatives structures. Suggests mappings may be inadequate and may contribute to exception pattern.",
+    "file": "module3/supplemental-validation-note.md",
+    "tags": ["validation", "supplemental", "proxy"],
+    "flagToSet": "noticedActualUseGap"
+  }
+]
